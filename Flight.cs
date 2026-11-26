@@ -31,6 +31,8 @@ internal sealed class Flight
         Gates.Clear();
         Gates.Add(new Gate(544, 222));
         Gates.Add(new Gate(834, 246));
+        Gates.Add(new Gate(1124, 194));
+        Gates.Add(new Gate(1414, 236));
         State = FlightState.Ready;
     }
 
