@@ -61,7 +61,7 @@ internal static class Landscape
         Polygon(g, "#efb782", new(x,edge), new(x+58,edge), new(x+54,edge+tip), new(x+5,edge+tip));
     }
 
-    private static void Bird(Graphics g, float y)
+    public static void Bird(Graphics g, float y)
     {
         var saved = g.Save();
         g.TranslateTransform(Flight.BirdX, y);

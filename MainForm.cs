@@ -81,6 +81,15 @@ internal sealed class MainForm : Form
         g.DrawString(over ? "UÇUŞ SONUCU  /  GAME OVER" : "FLAPPY BIRD  /  KANYON ROTASI", mono, cream, 74, 124);
         g.DrawString(over ? "Uçuş bitti" : "Yelkanat", title, cream, 72, 156);
         g.DrawString(over ? $"Geçilen engel: {flight.Score}     Oturum rekoru: {best}" : "Taş geçitlerin arasından kanat çırp.", body, cream, 75, 209);
+        if (!over)
+        {
+            var saved = g.Save();
+            g.TranslateTransform(392, 180);
+            g.ScaleTransform(1.65f, 1.65f);
+            g.TranslateTransform(-Flight.BirdX, 0);
+            Landscape.Bird(g, 0);
+            g.Restore(saved);
+        }
         g.FillRectangle(cream, 76, 253, 357, 35);
         g.DrawString(over ? "Boşluk veya tıkla  •  Yeniden başlat" : "Boşluk veya tıkla  •  Uçuşa başla", body, deep, 86, 259);
     }
